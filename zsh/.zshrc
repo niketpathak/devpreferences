@@ -139,7 +139,8 @@ export LC_ALL='en_US.UTF-8';
 # users are encouraged to define aliases within a top-level file in
 # the $ZSH_CUSTOM folder, with .zsh extension. Examples:
 # - $ZSH_CUSTOM/aliases.zsh
-source $ZSH_CUSTOM/aliases.zsh
+# Guarded so a fresh machine without the symlink still gets a working shell
+[ -f "$ZSH_CUSTOM/aliases.zsh" ] && source "$ZSH_CUSTOM/aliases.zsh"
 alias reload='source ~/.zshrc'
 alias ls='lsd'
 alias lst='ls --tree'

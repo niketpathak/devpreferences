@@ -40,8 +40,8 @@
   autocrlf = false
   # Editor is vim of course
   editor = vim
-  # Include your global excludefile
-  excludefile = ~/.gitignore_global
+  # Include your global excludesfile
+  excludesfile = ~/.gitignore_global
   # Don't paginate output by default
   pager = cat
   # Speed up the status command

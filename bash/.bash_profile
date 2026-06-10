@@ -1,3 +1,9 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034
+# (SC2034 is disabled file-wide: the color variables and GIT_PS1_* options
+# defined here are consumed by PS1 strings and by the sourced
+# ~/.git-prompt.sh, which ShellCheck cannot see.)
+#
 # ~/.profile: executed by the command interpreter for login shells.
 # This file is not read by bash(1), if ~/.bash_profile or ~/.bash_login
 # exists.
@@ -13,6 +19,7 @@
 if [ -n "$BASH_VERSION" ]; then
     # include .bashrc if it exists
     if [ -f "$HOME/.bashrc" ]; then
+	# shellcheck source=/dev/null
 	. "$HOME/.bashrc"
     fi
 fi
@@ -46,6 +53,7 @@ shopt -s checkwinsize
 # ~/.bash_aliases, instead of adding them here directly.
 # See /usr/share/doc/bash-doc/examples in the bash-doc package.
 if [ -f ~/.bash_aliases ]; then
+    # shellcheck source=/dev/null
     . ~/.bash_aliases
 fi
 
@@ -62,6 +70,9 @@ export LS_OPTIONS='--color=auto'
 export CLICOLOR='Yes'
 export LSCOLORS=gxfxbEaEBxxEhEhBaDaCaD
 
+# shellcheck disable=SC2049,SC2076
+# (=~ with a quoted right-hand side is intentional here: we want literal
+# substring matches for the *, $, % and + status markers, not regexes.)
 function color_my_prompt {
   local __user_and_host="$GREEN\u" # \h =>to add host
   local __cur_location="$BLUE\W"   #capital 'W': current directory, small 'w':full file path
@@ -70,7 +81,8 @@ function color_my_prompt {
   local __user_input_color="$GREEN"
   #local __git_branch='`git branch 2> /dev/null | grep -e ^* | sed -E s/^\\\\\*\ \(.+\)$/\(\\\\\1\)\ /`'
   #local __git_branch='$(__git_ps1 " (%s)")';
-  local __git_branch=$(__git_ps1);
+  local __git_branch
+  __git_branch=$(__git_ps1);
 
   # colour branch name depending on state
     if [[ "${__git_branch}" =~ "*" ]]; then           # if repository is dirty
@@ -99,12 +111,14 @@ if [ -f ~/.git-prompt.sh ]; then
   GIT_PS1_SHOWUPSTREAM="auto"
   GIT_PS1_HIDE_IF_PWD_IGNORED=true
   GIT_PS1_SHOWCOLORHINTS=true
+  # shellcheck source=/dev/null
   . ~/.git-prompt.sh
 fi
 
 # Execute git completion
 if ! shopt -oq posix; then
   if [ -f ~/.git-completion.bash ]; then
+  # shellcheck source=/dev/null
   . ~/.git-completion.bash
   fi
 fi
